@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<title>Lunch with me?</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe9d6 0%, #ffd6e0 50%, #ffe0f0 100%);
+    overflow: hidden;
+    position: relative;
+  }
+  .card {
+    background: white;
+    border-radius: 24px;
+    padding: 50px 60px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+    max-width: 90vw;
+  }
+  h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    color: #d1477a;
+  }
+  p.sub {
+    color: #999;
+    margin-bottom: 35px;
+    font-size: 1em;
+  }
+  .buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    position: relative;
+    min-height: 70px;
+  }
+  button {
+    padding: 16px 38px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+  }
+  #yesBtn {
+    background: linear-gradient(135deg, #ff8fab, #ff6b9d);
+    color: white;
+    box-shadow: 0 8px 20px rgba(255,107,157,0.4);
+  }
+  #yesBtn:hover {
+    transform: scale(1.08);
+  }
+  #noBtn {
+    background: #f0f0f0;
+    color: #888;
+    position: relative;
+  }
+  .success {
+    display: none;
+    font-size: 1.3em;
+    color: #d1477a;
+    margin-top: 20px;
+    font-weight: 600;
+  }
+  .emoji {
+    font-size: 3em;
+    margin-bottom: 10px;
+  }
+  .fine-print {
+    margin-top: 25px;
+    font-size: 0.75em;
+    color: #ccc;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="emoji" id="emoji">🍽️</div>
+  <h1 id="question">Lunch with me?</h1>
+  <p class="sub" id="subtext">Σάββατο, 14:00, Γλυκάνισος, Πυλαία. Casual chic. Καμία δέσμευση.</p>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="sayYes()">Yes 😍</button>
+    <button id="noBtn" onmouseover="dodge()" onclick="dodge()">No</button>
+  </div>
+
+  <div class="success" id="successMsg">
+    🎉 Επιτέλους! Το Σάββατο στις 14:00 σε παίρνω. Μη ντυθείς πολύ επίσημα, δεν είναι κρατική επίσκεψη 😏
+  </div>
+
+  <p class="fine-print" id="finePrint">Υ.Γ. το κουμπί "No" δεν λειτουργεί εδώ και χρόνια.</p>
+</div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const card = document.getElementById('card');
+  let dodgeCount = 0;
+
+  const teases = [
+    "Σιγά μην το πατήσεις 😏",
+    "Δοκίμασε ξανά!",
+    "Χμμ, δεν νομίζω 😂",
+    "Ούτε τυχαία!",
+    "Το 'No' έχει σβηστεί μόνιμα",
+    "Παράτα το κ πάτα Yes ήδη 🙄"
+  ];
+
+  function dodge() {
+    dodgeCount++;
+    const cardRect = card.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+
+    const maxX = window.innerWidth - btnRect.width - 40;
+    const maxY = window.innerHeight - btnRect.height - 40;
+
+    const newX = Math.random() * maxX;
+    const newY = Math.random() * maxY;
+
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+    noBtn.style.transition = 'left 0.2s ease, top 0.2s ease';
+
+    if (dodgeCount % 2 === 0) {
+      document.getElementById('subtext').textContent = teases[Math.floor(Math.random() * teases.length)];
+    }
+
+    if (dodgeCount > 6) {
+      noBtn.textContent = "Εντάξει, παραδέξου το 😂";
+    }
+  }
+
+  function sayYes() {
+    document.getElementById('question').style.display = 'none';
+    document.getElementById('subtext').style.display = 'none';
+    document.getElementById('finePrint').style.display = 'none';
+    document.querySelector('.buttons').style.display = 'none';
+    document.getElementById('emoji').textContent = '🎉💌';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
